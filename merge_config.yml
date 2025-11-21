@@ -1,0 +1,25 @@
+# Nano-Giant Depth Up-Scaling Configuration
+# Based on SOLAR 10.7B method: Duplicate and stack middle layers
+# This creates a ~12B parameter model from Llama-3.1-8B
+
+slices:
+  # First half: layers 0-24 (original model start)
+  - sources:
+      - model: meta-llama/Llama-3.1-8B-Instruct
+        layer_range: [0, 24]
+  
+  # Second half: layers 8-32 (overlapping middle-to-end for depth scaling)
+  - sources:
+      - model: meta-llama/Llama-3.1-8B-Instruct
+        layer_range: [8, 32]
+
+merge_method: passthrough
+
+dtype: float16
+
+# Output configuration
+base_model: meta-llama/Llama-3.1-8B-Instruct
+parameters:
+  normalize: false
+  weight: [1.0, 1.0]  # Equal weight for both slices
+

@@ -1,0 +1,49 @@
+# Models
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Data
+data/
+*.jsonl
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# MLX
+.mlx_cache/
+
+# Hugging Face
+.cache/
+.huggingface/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+

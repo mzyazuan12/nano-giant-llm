@@ -1,0 +1,61 @@
+# Nano-Giant LLM Configuration
+# Customize these settings for your hardware and needs
+
+model:
+  base_model: "meta-llama/Llama-3.1-8B-Instruct"
+  output_base: "./models/nano-giant-base"
+  output_trained: "./models/nano-giant-trained"
+  output_quantized: "./models/nano-giant-4bit"
+  
+  # Depth up-scaling configuration
+  merge:
+    first_slice: [0, 24]      # First half layers
+    second_slice: [8, 32]      # Overlapping middle-to-end layers
+    dtype: "float16"
+  
+  # Quantization
+  quantization:
+    enabled: true
+    bits: 4                    # 4 or 8
+
+training:
+  # Dataset
+  datasets:
+    - "orca-math"              # Options: orca-math, openmath, all
+  data_output: "./data/combined_reasoning.jsonl"
+  
+  # QLoRA settings
+  lora:
+    layers: 16                 # Number of layers to apply LoRA to
+    rank: 16                   # LoRA rank (if supported)
+    alpha: 32                  # LoRA alpha (if supported)
+  
+  # Training hyperparameters
+  batch_size: 4
+  learning_rate: 0.0001
+  num_epochs: 3
+  max_seq_length: 2048
+  gradient_accumulation_steps: 1
+
+inference:
+  # Tree of Thoughts settings
+  tot:
+    num_approaches: 3          # Number of approaches to generate
+    max_tokens_per_step: 512   # Max tokens for each reasoning step
+    temperature_approaches: 0.7  # Temperature for approach generation
+    temperature_critique: 0.3    # Temperature for critique (more focused)
+    temperature_solution: 0.5    # Temperature for final solution
+  
+  # Simple generation (for comparison)
+  simple:
+    max_tokens: 512
+    temperature: 0.7
+
+hardware:
+  # Memory optimization
+  use_unified_memory: true     # Apple Silicon unified memory
+  max_memory_gb: null          # null = use all available
+  
+  # Performance
+  num_threads: null            # null = auto-detect
+
