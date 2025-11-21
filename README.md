@@ -2,7 +2,7 @@
 
 A research-backed architecture for building GPT-4/Claude-level intelligence on a single MacBook Pro using Apple MLX.
 
-## 🎯 The Breakthrough
+## The Breakthrough
 
 Instead of training massive models (impossible on one Mac), this system:
 1. **Depth Up-Scales** a base model (8B → 12B) using layer duplication
@@ -11,7 +11,7 @@ Instead of training massive models (impossible on one Mac), this system:
 
 **Result**: A 12B parameter model that rivals 70B+ models by trading inference speed for intelligence.
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 Standard Approach          →  Nano-Giant Approach
@@ -23,13 +23,13 @@ Parameter Count           →  Inference-Time Compute
 Pre-training on Web       →  Fine-tuning on Reasoning
 ```
 
-## 📋 Prerequisites
+## Prerequisites
 
 - **Hardware**: MacBook Pro with Apple Silicon (M1/M2/M3) and 32GB+ Unified Memory (64GB recommended)
 - **Software**: Python 3.9+, macOS 12.0+
 - **Storage**: ~50GB free space for models and datasets
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Install Dependencies
 
@@ -107,7 +107,7 @@ Or enter interactive mode:
 python scripts/tree_of_thoughts.py --model ./models/nano-giant-trained
 ```
 
-## 🧠 How Tree of Thoughts Works
+## How Tree of Thoughts Works
 
 Instead of generating one answer instantly, the model:
 
@@ -118,7 +118,7 @@ Instead of generating one answer instantly, the model:
 
 This "System 2" thinking process takes 5-10 seconds but produces GPT-4-level quality from a 12B model.
 
-## 📊 Expected Performance
+## Expected Performance
 
 - **Model Size**: ~12B parameters (depth-scaled from 8B)
 - **Memory Usage**: 
@@ -129,7 +129,7 @@ This "System 2" thinking process takes 5-10 seconds but produces GPT-4-level qua
   - Tree of Thoughts: ~5-10 seconds per question (but higher quality)
 - **Quality**: Comparable to GPT-4 on reasoning tasks when using ToT
 
-## 🔬 Research Foundation
+## Research Foundation
 
 This architecture is based on:
 
@@ -139,7 +139,7 @@ This architecture is based on:
 4. **System 2 Thinking** (OpenAI o1 architecture)
 5. **QLoRA** (Efficient fine-tuning)
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 .
@@ -158,7 +158,7 @@ This architecture is based on:
     └── combined_reasoning.jsonl # Formatted reasoning data
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Out of Memory
 
@@ -176,18 +176,18 @@ This architecture is based on:
 - Install latest version: `pip install --upgrade mergekit`
 - Use `--allow-crimes` flag (already in script)
 
-## 🎓 Next Steps
+## Next Steps
 
 1. **Experiment with Layer Ranges**: Adjust `merge_config.yml` to try different depth-scaling strategies
 2. **Add More Reasoning Data**: Include logic puzzles, coding problems, etc.
 3. **Optimize ToT**: Tune number of approaches, critique depth, etc.
 4. **Try BitNet**: If you can get BitNet b1.58 working, you can fit 30B+ parameters
 
-## 📝 License
+## License
 
 This project is for research purposes. Model weights (Llama 3.1) are subject to Meta's license.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Apple MLX team for the framework
 - MergeKit for model merging tools
